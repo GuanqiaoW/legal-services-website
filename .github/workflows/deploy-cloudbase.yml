@@ -1,0 +1,76 @@
+name: Build and deploy to Tencent CloudBase
+
+on:
+  push:
+    branches:
+      - sushanshan-personal-brand
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudbase-production
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check CloudBase configuration
+        id: cloudbase-config
+        env:
+          CLOUDBASE_API_KEY: ${{ secrets.CLOUDBASE_API_KEY }}
+          CLOUDBASE_ENV_ID: ${{ secrets.CLOUDBASE_ENV_ID }}
+        run: |
+          if [ -n "$CLOUDBASE_API_KEY" ] && [ -n "$CLOUDBASE_ENV_ID" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build static site
+        run: python scripts/build.py
+
+      - name: Check generated pages
+        run: |
+          test -s dist/index.html
+          test -s dist/sitemap.xml
+          test -s dist/robots.txt
+          test -s dist/404.html
+          python - <<'PY'
+          from pathlib import Path
+          pages = sorted(Path("dist").rglob("index.html"))
+          assert len(pages) >= 10, f"Expected at least 10 pages, got {len(pages)}"
+          print(f"Verified {len(pages)} generated pages")
+          PY
+
+      - name: Install CloudBase CLI
+        if: steps.cloudbase-config.outputs.configured == 'true'
+        run: npm install --global @cloudbase/cli
+
+      - name: Log in to CloudBase
+        if: steps.cloudbase-config.outputs.configured == 'true'
+        env:
+          CLOUDBASE_API_KEY: ${{ secrets.CLOUDBASE_API_KEY }}
+          CLOUDBASE_ENV_ID: ${{ secrets.CLOUDBASE_ENV_ID }}
+        run: tcb login --cloudbase-api-key "$CLOUDBASE_API_KEY" -e "$CLOUDBASE_ENV_ID"
+
+      - name: Deploy static site
+        if: steps.cloudbase-config.outputs.configured == 'true'
+        env:
+          CLOUDBASE_ENV_ID: ${{ secrets.CLOUDBASE_ENV_ID }}
+        run: tcb hosting deploy ./dist / -e "$CLOUDBASE_ENV_ID" --safe --verify --yes
+
+      - name: Report missing CloudBase credentials
+        if: steps.cloudbase-config.outputs.configured != 'true'
+        run: |
+          echo "Static site build succeeded. Add CLOUDBASE_API_KEY and CLOUDBASE_ENV_ID repository secrets to enable deployment."
