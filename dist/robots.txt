@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sushanshanlaw.cn/sitemap.xml
