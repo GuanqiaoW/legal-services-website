@@ -224,7 +224,6 @@ h1,h3{text-wrap:balance}
 
 .direct-box{background:var(--green);color:var(--paper);padding:20px clamp(22px,3vw,48px)}
 .personal{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding-block:19px}
-.personal[hidden]{display:none}
 .personal+.personal{border-top:1px solid #ffffff40}
 .personal>div{display:flex;align-items:center;gap:10px;font-size:1rem}
 .phone-link,.wxvalue{font:500 clamp(1.4rem,2.1vw,2rem)/1.4 Georgia,serif;letter-spacing:.025em;overflow-wrap:anywhere;user-select:text}
@@ -363,5 +362,11 @@ body:has(#wxmodal[open]){overflow:hidden}
 .wechat-open{min-height:44px;color:white;border-radius:3px;border:1px solid #fff9;padding:6px 17px}
 .wechat-open:hover,.wechat-open:focus-visible{background:var(--paper);color:var(--green)}
 #wxmodal{text-align:center;max-height:90dvh;overflow:auto}
-#wxmodal img{display:block;max-width:100%;width:270px;max-height:54dvh;object-fit:contain;margin:0 auto 16px}
+#wxmodal img{display:block;width:min(100%,288px,54dvh);height:auto;margin:0 auto 16px;border-radius:4px}
+#wxmodal h2{padding-inline:12px;font-size:clamp(1.2rem,5.5vw,1.6rem)}
+#wxmodal p{color:var(--gray);line-height:1.65}
+#wxmodal .dismiss:hover{background:var(--sage)}
+@media(max-height:450px){#wxmodal img{width:204px}}
 #wxmodal .line{display:inline-block;margin-top:12px}
+.firm .role{margin-left:.8em;padding-left:.8em;border-left:1px solid var(--rule);color:var(--green);font-weight:600}
+@media(max-width:1100px){header .firm{display:none}}

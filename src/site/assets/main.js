@@ -42,41 +42,21 @@ if(toc.length){
 }
 
 
-// Activate only after the lawyer has supplied a WeChat contact card.
-const wechatCard = ""
-const wechatLinks = document.querySelectorAll('[data-wechat]')
-if(wechatCard && wechatLinks.length){
- const card=new Image()
- card.alt='苏珊珊律师个人微信二维码'
- card.onload=()=>{
-   const modal=document.createElement('dialog')
-   modal.id='wxmodal'
-   modal.setAttribute('aria-labelledby','wechat-title')
-   modal.innerHTML='<form method="dialog"><button class="dismiss" type="submit" aria-label="关闭">×</button></form><h2 id="wechat-title">添加苏律师微信</h2><p>请用微信扫一扫，或保存图片后在微信扫一扫中选择相册。</p><a class="line">查看二维码原图</a>'
-   modal.querySelector('p').before(card)
-   modal.querySelector('a').href=card.src
-   document.body.append(modal)
-   modal.addEventListener('click',e=>{
-     if(e.target!==modal)return
-     const r=modal.getBoundingClientRect()
-     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()
+
+const card = $('#wxmodal')
+if(card && typeof card.showModal==='function'){
+ document.querySelectorAll('a[data-wechat]').forEach(link=>{
+   link.setAttribute('aria-haspopup','dialog')
+   link.setAttribute('aria-controls','wxmodal')
+   link.addEventListener('click',e=>{
+     if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+     e.preventDefault()
+     card.showModal()
    })
-   wechatLinks.forEach(link=>{
-     if(link.tagName==='A'){
-       link.href=card.src
-       link.textContent='添加微信'
-     }
-     link.setAttribute('aria-haspopup','dialog')
-     link.setAttribute('aria-controls','wxmodal')
-     link.addEventListener('click',e=>{
-       if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
-       e.preventDefault()
-       if(modal.showModal)modal.showModal()
-       else location.href=card.src
-     })
-   })
-   const row=$('[data-wechat-row]')
-   if(row)row.hidden=false
- }
- card.src=wechatCard
+ })
+ card.addEventListener('click',e=>{
+   if(e.target!==card)return
+   const r=card.getBoundingClientRect()
+   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)card.close()
+ })
 }

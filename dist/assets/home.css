@@ -167,3 +167,5 @@
  .snapshot .experience dd{gap:2px}
  .audit{justify-content:center}
 }
+.hero-role{display:none}
+@media(max-width:1100px){.hero-role{display:inline-block}}
