@@ -10,7 +10,7 @@
    - `CLOUDBASE_API_KEY`：CloudBase 环境级 API Key。
    - `CLOUDBASE_ENV_ID`：CloudBase 环境 ID。
 4. 确认域名注册人和备案主体资料真实一致。由备案主体通过腾讯云 ICP 备案流程申请；备案通过前不要将正式域名解析到中国大陆托管资源。
-5. 在 CloudBase 静态网站托管中添加 `sushanshanlaw.cn` 和需要的 `www.sushanshanlaw.cn`，按控制台提示配置 DNS。保留邮件等现有 DNS 记录，不要直接套用示例 IP 或 CNAME。
+5. 在 CloudBase 静态网站托管中添加 `susshan.cn`，按控制台提示配置 DNS。保留邮件等现有 DNS 记录，不要直接套用示例 IP 或 CNAME。
 6. GitHub Actions 工作流在 `sushanshan-personal-brand` 分支有新提交时构建并部署。也可在仓库 `Actions` 页面手动运行。
 
 ## 安全与发布说明

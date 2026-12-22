@@ -1,39 +1,9 @@
-# 苏珊珊律师个人品牌网站
+# 苏珊珊律师个人网站
 
-参考 xrlaw.cn 的页面层级和内容节奏重新制作：深蓝与金色视觉、首页介绍、业务领域、案例栏目、实务问答、律师介绍和联系页。没有复制原站代码、照片或原站业务内容。
+正式网址 https://susshan.cn/ ，备案号 沪ICP备2026070828号-1。
 
-## 构建
+在 src/site/ 编辑已发布的 HTML、图片、脚本和样式。src/content.json 的 domain 和 icp 用于构建检查，其余旧字段仅供参考。旧版 src/assets/ 不参与发布。
 
-使用 Python 3.9+ 标准库，无第三方依赖：
+使用 Python 3.9+ 运行 `python3 scripts/build.py` 检查链接、备案号、规范网址和站点地图，重新生成 dist/。提交时一并提交 dist/。本地预览用 `python3 -m http.server 8080 --directory dist`。
 
-```bash
-python3 scripts/build.py
-```
-
-生成的静态网站位于 `dist/`，可以部署到 Vercel、GitHub Pages、Nginx 或其他静态托管。
-
-本地预览：
-
-```bash
-python3 -m http.server 8080 --directory dist
-```
-
-访问 `http://localhost:8080`。
-
-## 内容维护
-
-- `src/content.json`：律师名称、律所、地区、业务方向和常见问题。
-- `scripts/build.py`：多页面模板、SEO 元信息、站点地图和静态页面生成。
-- `src/assets/style.css`：视觉样式与响应式布局。
-- `src/assets/app.js`：移动端导航交互。
-- `dist/`：生成后的静态站点。
-
-当前没有发布虚构案例、业绩数字、客户评价、学历、执业年限、执业证号、个人电话或微信。案例页面已预留，后续内容应在核实代理角色、程序阶段、处理结果并确认可公开后发布。
-
-## 域名
-
-页面 canonical 指向 `https://sushanshanlaw.cn`。将静态站部署到托管平台并绑定域名后，需要在域名服务商处配置该平台实际给出的 DNS 记录；不要把示例记录直接套用。
-
-## 上线前核对
-
-请苏律师本人核对姓名、律所、地区、主要业务和对外联系渠道。网站不收集咨询表单，不上传或保存当事人材料。页面内容用于介绍业务方向，不构成具体个案法律意见或结果承诺。
+CloudBase 应用 sushan-law-site 使用分支 sushanshan-personal-brand，静态产物目录为 ./dist，部署路径为 /。无需 npm 安装。发布后检查首页、案例详情、备案链接和 sitemap.xml。
