@@ -1,5 +1,5 @@
 const $=selector=>document.querySelector(selector)
-const menu=$('#menu'), toggle=$('#hamb'), font=$('#font')
+const menu=$('#menu'), toggle=$('#hamb')
 function show(open){
   menu.classList.toggle('open',open)
   toggle.setAttribute('aria-expanded',String(open))
@@ -9,19 +9,6 @@ document.addEventListener('click',event=>{if(!event.target.closest('header'))sho
 document.addEventListener('keydown',event=>{
  if(event.key==='Escape'&&menu.classList.contains('open')){show(false);toggle.focus()}
 })
-function resize(large){
-  document.documentElement.classList.toggle('large',large)
-  font.setAttribute('aria-pressed',String(large))
-  const label=font.querySelector('span')
-  if(label)label.textContent=large?'标准字号':'大字号'
-  else font.textContent=large?'标准字号':'字号'
-}
-try{resize(localStorage.getItem('textSize')==='large')}catch{}
-font.onclick=()=>{
- const large=!document.documentElement.classList.contains('large')
- resize(large)
- try{localStorage.setItem('textSize',large?'large':'normal')}catch{}
-}
 const q=$('#q')
 if(q){
  const buttons=[...document.querySelectorAll('.filters button')], rows=[...document.querySelectorAll('.entry')]
@@ -54,49 +41,42 @@ if(toc.length){
  window.addEventListener('scroll',mark,{passive:true});mark()
 }
 
-const wxModal=$('#wxmodal')
-if(wxModal){
- const field=$('#wxtext'), state=$('#copystate'), copy=$('.copyid')
- const tip=state.textContent
- document.querySelectorAll('.addwx').forEach(b=>b.addEventListener('click',()=>{
-   state.textContent=tip
-   copy.textContent=copy.dataset.done.startsWith('已复制手机号')?'复制手机号':'复制微信号'
-   wxModal.showModal()
- }))
- $('.dismiss').onclick=()=>wxModal.close()
- wxModal.addEventListener('click',e=>{
-   const r=wxModal.getBoundingClientRect()
-   if(e.target===wxModal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))wxModal.close()
- })
- field.onclick=()=>field.select()
- copy.onclick=async()=>{
-   try{
-     await navigator.clipboard.writeText(field.value)
-     copy.textContent='已复制'
-     state.textContent=copy.dataset.done+' 微信右上角“＋”中选择“添加朋友”，粘贴后搜索。'
-   }catch{
-     field.focus()
-     field.select()
-     state.textContent='浏览器未允许自动复制，请长按上方号码手动复制，再到微信“添加朋友”中搜索。'
-   }
+
+// Activate only after the lawyer has supplied a WeChat contact card.
+const wechatCard = ""
+const wechatLinks = document.querySelectorAll('[data-wechat]')
+if(wechatCard && wechatLinks.length){
+ const card=new Image()
+ card.alt='苏珊珊律师个人微信二维码'
+ card.onload=()=>{
+   const modal=document.createElement('dialog')
+   modal.id='wxmodal'
+   modal.setAttribute('aria-labelledby','wechat-title')
+   modal.innerHTML='<form method="dialog"><button class="dismiss" type="submit" aria-label="关闭">×</button></form><h2 id="wechat-title">添加苏律师微信</h2><p>请用微信扫一扫，或保存图片后在微信扫一扫中选择相册。</p><a class="line">查看二维码原图</a>'
+   modal.querySelector('p').before(card)
+   modal.querySelector('a').href=card.src
+   document.body.append(modal)
+   modal.addEventListener('click',e=>{
+     if(e.target!==modal)return
+     const r=modal.getBoundingClientRect()
+     if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()
+   })
+   wechatLinks.forEach(link=>{
+     if(link.tagName==='A'){
+       link.href=card.src
+       link.textContent='添加微信'
+     }
+     link.setAttribute('aria-haspopup','dialog')
+     link.setAttribute('aria-controls','wxmodal')
+     link.addEventListener('click',e=>{
+       if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+       e.preventDefault()
+       if(modal.showModal)modal.showModal()
+       else location.href=card.src
+     })
+   })
+   const row=$('[data-wechat-row]')
+   if(row)row.hidden=false
  }
+ card.src=wechatCard
 }
-
-
-document.querySelectorAll('a[data-contact]').forEach(link=>{
- const modal=document.getElementById('contact-'+link.dataset.contact)
- if(!modal?.showModal)return
- link.setAttribute('aria-haspopup','dialog')
- link.addEventListener('click',e=>{
-   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
-   e.preventDefault()
-   modal.showModal()
- })
-})
-document.querySelectorAll('.contact-fallback').forEach(modal=>{
- modal.addEventListener('click',e=>{
-   if(e.target!==modal)return
-   const r=modal.getBoundingClientRect()
-   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()
- })
-})

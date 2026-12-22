@@ -1,6 +1,6 @@
-@font-face{font-family:Sung;src:url(sung.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Sung;src:url(sung.woff2?v=20261222b) format("woff2");font-weight:700;font-display:swap}
 :root{--paper:#faf9f5;--green:#1f463d;--rust:#884d2d;--ink:#262f2d;--gray:#56635c;--rule:#c7cdc4;--sage:#e9eee8;--serif:Sung,"Songti SC","Noto Serif CJK SC","STSong",SimSun,serif;--size:1.125rem;scroll-padding-top:32px}
-:root.large{--size:1.375rem}
+
 *{box-sizing:border-box}
 body,p,h1,h2,h3,figure,ul{margin:0}
 body{font:1rem/1.8 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink);background:var(--paper);overflow-wrap:anywhere}
@@ -22,8 +22,7 @@ nav a:not(:last-child):after{content:'';position:absolute;bottom:6px;left:0;righ
 nav [aria-current]:after,nav a:hover:after{transform:scaleX(1)!important}
 .btn,nav a:last-child{display:inline-flex;justify-content:center;align-items:center;min-height:48px;padding:10px 26px;font-size:1.0625rem;font-weight:500;line-height:1.6;color:white;background:var(--green);border-radius:3px;transition:background .18s}
 .btn:hover,nav a:last-child:hover{background:#315c4f}
-#font{font-size:.9375rem;min-height:44px;color:var(--green);white-space:nowrap}
-#font[aria-pressed=true]{color:var(--rust);font-weight:bold}
+
 #hamb,.dock,.subfirm{display:none}
 .hero{margin-top:36px;display:grid;grid-template-columns:57% 43%;background:#eeeee6}
 .intro{padding:clamp(32px,4vw,66px) clamp(28px,3.45vw,52px)}
@@ -37,7 +36,8 @@ figure img{width:100%;height:100%;position:absolute;object-fit:cover;inset:0}
 .actions{margin-top:34px;gap:34px}
 .actions .btn{padding:13px 29px}
 .line{font-size:1rem;color:var(--green);border-bottom:1px solid #7c9189;padding-bottom:3px}
-.line:hover,.item:hover h3,.qs a:hover h3,.logo:hover,.entry:hover h3{color:var(--rust);border-color:currentColor}
+.item:is(:hover,:focus-visible) h3,.entry a:is(:hover,:focus-visible) h3{text-decoration:underline;text-decoration-color:#819b8e;text-decoration-thickness:1px;text-underline-offset:.22em}
+.line:hover,.qs a:hover h3,.logo:hover{color:var(--rust);border-color:currentColor}
 .cred,.by,.source,.legal,.muted,#count,small{color:var(--gray);font-size:.94rem}
 .cred{margin-top:38px}.cred a{font-size:inherit}
 .block,.faq,.bio{margin-top:clamp(44px,4vw,62px)}
@@ -111,7 +111,7 @@ header{gap:18px}.firm{font-size:.9rem;padding-left:16px}.wrap{width:92%}nav{gap:
 body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 header{height:72px;gap:14px}.logo{font-size:1.55rem}.logo small{font-size:.91rem}
 .wrap{width:89%}
-#font{margin-left:auto}
+#hamb{margin-left:auto}
 #hamb{display:grid;place-items:center;width:44px;height:48px;margin-right:-9px}
 #hamb i{width:24px;height:12px;border-block:2px solid var(--green)}
 #hamb[aria-expanded=true] i{transform:rotate(45deg);height:2px;border-bottom:0}
@@ -221,15 +221,17 @@ h1,h3{text-wrap:balance}
 }
 /* Direct work contacts and the firm's reception use separate visual levels. */
 .contact-intro{display:grid;grid-template-columns:1fr 1.18fr;gap:7%;align-items:center;margin:46px 0 20px}
-.verification{margin-top:20px}
-.direct-box{background:var(--green);color:var(--paper);padding:20px clamp(22px,3vw,48px) 28px}
+
+.direct-box{background:var(--green);color:var(--paper);padding:20px clamp(22px,3vw,48px)}
 .personal{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding-block:19px}
+.personal[hidden]{display:none}
 .personal+.personal{border-top:1px solid #ffffff40}
 .personal>div{display:flex;align-items:center;gap:10px;font-size:1rem}
 .phone-link,.wxvalue{font:500 clamp(1.4rem,2.1vw,2rem)/1.4 Georgia,serif;letter-spacing:.025em;overflow-wrap:anywhere;user-select:text}
+.phone-link{white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
 .phone-link:hover{text-decoration:underline;text-underline-offset:6px}
 .wxvalue{font-family:inherit;font-size:1.28rem}
-.pending{font-size:1.05rem;color:#dce7df}
+
 .direct-pair{display:flex;gap:12px;flex-shrink:0}
 .direct-pair:empty{display:none}
 .direct-box .direct-pair{margin-top:12px}
@@ -253,13 +255,13 @@ h1,h3{text-wrap:balance}
 #wxmodal::backdrop{background:#0b201c88}
 #wxmodal h2{font-size:1.7rem;margin:14px 0 22px}
 #wxmodal .dismiss{position:absolute;right:10px;top:10px;width:46px;height:46px;font:32px/1 sans-serif;color:var(--green)}
-#wxtext{display:block;width:100%;font-size:1.23rem;line-height:1.65;font-weight:600;background:var(--sage);border:1px solid var(--rule);margin:6px 0 14px;padding:9px 12px;color:var(--green);user-select:text}
+
 .copyid{width:100%}
-#copystate{font-size:1rem;line-height:1.7;margin:17px 0 0}
+
 body:has(#wxmodal[open]){overflow:hidden}
 .dock.quick{gap:12px}
 @media(max-width:1000px){
-.contact-intro{gap:4%}.direct-box{padding:15px 20px 23px}
+.contact-intro{gap:4%}.direct-box{padding:15px 20px}
 .officegrid{grid-template-columns:1fr 1fr}.officegrid>div:last-child{grid-column:1/-1;border:0;padding:0}
 .nextstep{flex-wrap:wrap}
 }
@@ -267,7 +269,7 @@ body:has(#wxmodal[open]){overflow:hidden}
 .hero-direct{display:none}
 .contact-intro{display:flex;flex-direction:column;gap:20px;align-items:stretch;margin-top:24px}
 .contact-intro .lead{font-size:var(--size)}
-.verification{margin-top:12px}
+
 .personal{padding-block:13px;gap:5px 10px}
 .personal>div{font-size:.96rem;gap:7px}
 .direct-box .direct-pair{gap:8px}
@@ -317,7 +319,7 @@ body:has(#wxmodal[open]){overflow:hidden}
 .case-reading .facts dd{font-size:.875rem}
 .case-reading .toc{justify-content:space-between;gap:4px 9px}
 .case-reading .source{font-size:.9375rem}
-.large .case-reading .source,.large .case-reading .by,.large .case-reading .toc a{font-size:1.0625rem}
+
 @media(max-width:680px){
  .case-reading .result{padding:13px 16px;font-size:max(1.18rem,var(--size))}
  .case-reading article h3{font-size:max(1.1rem,var(--size));margin:18px 0 5px}
@@ -337,3 +339,29 @@ body:has(#wxmodal[open]){overflow:hidden}
 @media(min-width:1001px) and (max-height:700px){
  .case-reading aside{position:static}
 }
+
+/* Keep the profile portrait clear of the career column. */
+.lawyer-profile{position:static}
+.profile-photo{position:relative;width:clamp(178px,15vw,218px);aspect-ratio:1;border-radius:50%;overflow:hidden;margin:6px 0 28px 5px;box-shadow:0 0 0 4px var(--paper),0 0 0 5px #b39c78}
+.profile-photo img{position:absolute;width:119.3054%;height:auto;max-width:none;left:-10.442%;top:-10.893%}
+.lawyer-profile h1{margin:8px 0 16px}
+@media(max-width:1000px){
+ .lawyer-profile{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px 25px;border-bottom:1px solid var(--rule);padding-bottom:26px}
+ .profile-photo{grid-row:1/4;width:clamp(152px,21vw,194px);margin:6px}
+ .lawyer-profile h1{margin:6px 0 0}
+ .lawyer-profile .lead{margin:0}
+ .lawyer-profile .btn{justify-self:start}
+}
+@media(max-width:650px){
+ .lawyer-profile{gap:18px 16px}
+ .profile-photo{grid-row:1;width:clamp(78px,24vw,122px)}
+ .profile-text .kick{letter-spacing:0;font-size:.86rem;gap:8px}
+ .profile-text .kick:before{width:18px}
+ .lawyer-profile h1{font-size:clamp(1.6rem,7.3vw,2rem)}
+ .lawyer-profile .lead,.lawyer-profile .btn{grid-column:1/-1}
+}
+.wechat-open{min-height:44px;color:white;border-radius:3px;border:1px solid #fff9;padding:6px 17px}
+.wechat-open:hover,.wechat-open:focus-visible{background:var(--paper);color:var(--green)}
+#wxmodal{text-align:center;max-height:90dvh;overflow:auto}
+#wxmodal img{display:block;max-width:100%;width:270px;max-height:54dvh;object-fit:contain;margin:0 auto 16px}
+#wxmodal .line{display:inline-block;margin-top:12px}
