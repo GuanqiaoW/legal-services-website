@@ -37,22 +37,12 @@
 .act.cases-link:hover,.dock .act.wechat:hover{background:#315c4f}
 .choices .about-link{display:none}
 .numbers{background:var(--sage);border-top:1px solid #758f7e}
-.snapshot .experience{padding:13px 0 14px;display:grid;grid-template-columns:31fr 38fr 31fr;align-items:stretch;margin:0;border:0;background:none}
+.snapshot .experience{padding:13px 0 14px;display:grid;grid-template-columns:28fr 32fr 40fr;align-items:stretch;margin:0;border:0;background:none}
 .snapshot .experience>div{flex-direction:column-reverse;gap:2px}
 .snapshot .experience dd{display:flex;gap:4px;align-items:baseline;line-height:1.1;font-size:1.0625rem}
 .snapshot .experience dt{font-size:1.125rem;color:var(--green);font-weight:500;line-height:1.45;letter-spacing:.03em}
 .snapshot .experience strong{font:400 3.125rem/1 Georgia,'Times New Roman',serif;letter-spacing:0}
-.snapshot .unconfirmed{color:#657963}
-.snapshot .experience .unconfirmed{font-size:2.25rem;line-height:1.38;font-weight:600}
-.snapshot .breakdown .unconfirmed{font:500 1em/1.3 sans-serif;letter-spacing:0}
-.breakdown{display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:14px 0 15px;line-height:1.3;position:relative;color:#32584c}
-.breakdown:before{content:"";position:absolute;top:0;left:3.25%;right:3.25%;height:1px;background:#b6c7b9}
-.breakdown>div{display:flex;align-items:baseline;justify-content:center;gap:1em}
-.breakdown>div+div{border-left:1px solid #b6c7b9}
-.breakdown dd{margin:0;font-variant-numeric:tabular-nums;font-size:.9375rem;white-space:nowrap}
-.breakdown strong{font-size:1.125rem;font-weight:600;color:var(--green)}
 .audit{margin-top:11px;justify-content:space-between;gap:7px 22px;color:var(--gray);flex-wrap:wrap;font-size:.92rem}
-.stats-date{margin-right:auto;font-size:.91rem}
 .verify{gap:24px;padding-left:24px;border-left:1px solid var(--rule);color:var(--green);line-height:1.5}
 .verify a{gap:4px;border-bottom:1px solid #799588}
 .verify span,.prior{gap:9px}
@@ -77,8 +67,8 @@
 .contact-fallback .btn{margin:20px 0 16px;width:100%;padding-inline:5px}
 body:has(.contact-fallback[open]){overflow:hidden}
 .large .home{--service-size:1.375rem}
-.large .practice dt,.large .act,.large .snapshot dt,.large .breakdown dd{font-size:1.2rem}
-.large .audit,.large .stats-date,.large .situations a>div,.large .questions .row a,.large .affiliation{font-size:1.1rem}
+.large .practice dt,.large .act,.large .snapshot dt{font-size:1.2rem}
+.large .audit,.large .situations a>div,.large .questions .row a,.large .affiliation{font-size:1.1rem}
 .large .practice{max-width:62%}
 .large .identity p{font-size:1.875rem}
 @media(max-width:1240px){
@@ -138,20 +128,13 @@ body:has(.contact-fallback[open]){overflow:hidden}
  .act{min-height:46px;font-size:1rem;padding-inline:8px}
  .home .dock{gap:12px;padding:11px max(18px,env(safe-area-inset-left)) calc(15px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-right))}
  .home .dock .act{flex:1}
- .snapshot .experience{grid-template-columns:28.5fr 38fr 33.5fr;padding:15px 0 12px}
+ .snapshot .experience{grid-template-columns:23fr 32fr 45fr;padding:15px 0 12px}
  .snapshot .experience strong{font-size:2.375rem}
- .snapshot .experience .unconfirmed{font-size:1.75rem;line-height:1.35}
  .snapshot .experience dd{font-size:.8125rem;min-height:0;display:flex;align-items:baseline}
  .snapshot .experience>div{gap:4px}
  .snapshot .experience dt{font-size:.875rem;line-height:1.5;letter-spacing:0}
- .breakdown{grid-template-columns:repeat(2,1fr);padding:9px 0;row-gap:6px;font-size:.875rem;line-height:1.36}
- .breakdown:before{left:var(--gutter);right:var(--gutter)}
- .breakdown:after{content:"";position:absolute;top:11px;bottom:11px;left:50%;border-left:1px solid #b6c7b9}
- .breakdown>div{justify-content:space-between;gap:4px;padding-inline:min(7.8vw,55px)}
- .breakdown>div+div{border:0}
- .breakdown dd{font-size:.8125rem}.breakdown strong{font-size:.9375rem;font-weight:500}
- .wide-stat,.verify span{display:none}
- .audit,.stats-date{font-size:.8125rem;line-height:1.65}
+ .verify span{display:none}
+ .audit{font-size:.8125rem;line-height:1.65}
  .audit{gap:7px 12px;margin-top:7px}
  .verify{border:0;gap:16px;padding:0}.verify .sym{width:12px;height:12px}
  .questions{margin-top:20px}.questions .row{margin-bottom:10px}
@@ -166,8 +149,7 @@ body:has(.contact-fallback[open]){overflow:hidden}
  .large .identity p{font-size:1.46rem}
  .large .practice dd{font-size:1.2rem;gap:6px 14px}
  .large .affiliation{font-size:.96rem;white-space:normal;flex-wrap:wrap;gap:3px 6px}
- .large .snapshot dt,.large .breakdown dd,.large .breakdown strong{font-size:1rem}
- .large .breakdown>div{padding-inline:5vw}
+ .large .snapshot dt{font-size:1rem}
  .large .act{font-size:1.125rem}
  .large .situations h3{font-size:1.25rem}
  .large .questions .row{flex-wrap:wrap}
@@ -183,7 +165,6 @@ body:has(.contact-fallback[open]){overflow:hidden}
 @media(max-width:375px){
  .profile-summary{min-height:140px}.affiliation{font-size:.78rem;gap:5px}
  .home .practice dt{margin-right:7px;padding-right:7px}
- .home .breakdown>div{padding-inline:5.5vw}
  .large .practice dt{font-size:1.03rem}
  .home #font .sym{display:none}
 }
@@ -200,4 +181,17 @@ body:has(.contact-fallback[open]){overflow:hidden}
  .verify{gap:8px}.verify a{gap:1px}
  .home .dock{padding-inline:12px}
  .large .snapshot dt{font-size:.9375rem}
+}
+
+.snapshot .experience .case-types{display:grid;grid-template-columns:repeat(2,max-content);gap:.26em 1.5em;font-size:1.125rem;line-height:1.25;font-weight:500;align-content:center;min-height:3.125rem}
+.snapshot .experience .case-types span:nth-child(odd){position:relative}
+.case-types span:nth-child(odd)::after{content:"";position:absolute;right:-.8em;top:50%;width:.2em;height:.2em;border-radius:50%;background:#758f7e}
+.audit{justify-content:flex-end}
+@media(max-width:800px){
+ .snapshot .experience strong{font-size:min(8.6vw,2.375rem)}
+ .snapshot .experience .case-types{font-size:min(4vw,1rem);gap:.25em 1em;min-height:0}
+ .case-types span:nth-child(odd)::after{right:-.6em}
+ .snapshot .experience dt,.large .snapshot .experience dt{font-size:min(4vw,.9375rem)}
+ .snapshot .experience dd{gap:2px}
+ .audit{justify-content:space-between}
 }
