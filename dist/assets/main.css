@@ -370,3 +370,5 @@ body:has(#wxmodal[open]){overflow:hidden}
 #wxmodal .line{display:inline-block;margin-top:12px}
 .firm .role{margin-left:.8em;padding-left:.8em;border-left:1px solid var(--rule);color:var(--green);font-weight:600}
 @media(max-width:1100px){header .firm{display:none}}
+.publication-dates{display:flex;flex-wrap:wrap;gap:2px 1.1em;margin-top:6px;color:var(--gray);font-size:.86rem;line-height:1.6;font-variant-numeric:tabular-nums}
+.publication-dates span{white-space:nowrap}
