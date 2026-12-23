@@ -1,4 +1,5 @@
 @font-face{font-family:Sung;src:url(sung.woff2?v=20261222b) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Sung;src:url(sung-articles.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+4E49,U+5361,U+5C3D,U+8BB2,U+8D37,U+94B1,U+94F6}
 :root{--paper:#faf9f5;--green:#1f463d;--rust:#884d2d;--ink:#262f2d;--gray:#56635c;--rule:#c7cdc4;--sage:#e9eee8;--serif:Sung,"Songti SC","Noto Serif CJK SC","STSong",SimSun,serif;--size:1.125rem;scroll-padding-top:32px}
 
 *{box-sizing:border-box}
