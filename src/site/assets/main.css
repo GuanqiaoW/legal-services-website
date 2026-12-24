@@ -1,5 +1,7 @@
 @font-face{font-family:Sung;src:url(sung.woff2?v=20261222b) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Sung;src:url(sung-articles.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+4E49,U+5361,U+5C3D,U+8BB2,U+8D37,U+94B1,U+94F6}
+@font-face{font-family:Sung;src:url(sung-cases.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+4E92,U+4EE4,U+62FF,U+65E7,U+6613,U+6B20,U+6CBF,U+7537,U+7740,U+8FFD,U+903E}
+@font-face{font-family:Sung;src:url(sung-guides.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+501F,U+503A,U+51E0,U+52FE,U+53C8,U+6C34,U+7FFB,U+9F50}
 :root{--paper:#faf9f5;--green:#1f463d;--rust:#884d2d;--ink:#262f2d;--gray:#56635c;--rule:#c7cdc4;--sage:#e9eee8;--serif:Sung,"Songti SC","Noto Serif CJK SC","STSong",SimSun,serif;--size:1.125rem;scroll-padding-top:32px}
 
 *{box-sizing:border-box}
@@ -373,3 +375,23 @@ body:has(#wxmodal[open]){overflow:hidden}
 @media(max-width:1100px){header .firm{display:none}}
 .publication-dates{display:flex;flex-wrap:wrap;gap:2px 1.1em;margin-top:6px;color:var(--gray);font-size:.86rem;line-height:1.6;font-variant-numeric:tabular-nums}
 .publication-dates span{white-space:nowrap}
+
+.practice-guide aside h1,.practice-guide article h2{text-wrap:balance}
+.practice-guide article,.practice-guide aside{min-width:0}
+.practice-guide article p a{font-size:inherit}
+.guide{width:100%;table-layout:fixed;border-collapse:collapse;line-height:1.7;font-variant-numeric:tabular-nums;margin:20px 0;font-size:1rem}
+.guide caption{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.guide th,.guide td{padding:14px 16px;vertical-align:top;text-align:left;border-bottom:1px solid var(--rule)}
+.guide th:first-child{width:24%}
+.guide thead{background:var(--green);color:var(--paper)}
+.guide tbody th{color:var(--green);background:var(--sage)}
+.guide td+td{border-left:1px solid var(--rule)}
+@media(max-width:680px){
+ .guide,.guide tbody,.guide tr,.guide td,.guide tbody th{display:block}
+ .guide thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ .guide tr{border-bottom:1px solid var(--rule);margin-bottom:15px;break-inside:avoid}
+ .guide th:first-child{width:100%;border-bottom:none;padding:9px 13px}
+ .guide td,.guide td+td{border:0;padding:10px 13px}
+ .guide td+td{padding-top:0}
+ .guide td:before{display:block;content:attr(data-title);color:var(--rust);font-size:.9rem;font-weight:600}
+}
